@@ -1,0 +1,22 @@
+[
+  {"query": "在 /srv/repos/desktop-shell 里初始化一个由全局 TODOs.md、累计 CHECKLIST-*.md 和多轮审查文件管理的 schema 6 迭代工作流项目。", "should_trigger": true},
+  {"query": "Start a new review-loop unit named payments from requirements/payments-v1.md in /repos/commerce-app, build its round 1 task table and checklist, and run execution followed by verification.", "should_trigger": true},
+  {"query": "帮我检查一下当前项目里所有 TODOs-xxx 单元的结构一致性、实现摘要漂移，还有人类决策板是不是已经触发了 4 条以上 pending 的 DRL146 门禁。", "should_trigger": true},
+  {"query": "auth 单元上一轮对抗审查刚写了 TODOs-auth-round1.md，请继续推进 round 2 的轻量执行修复，完事再进入独立验证阶段跑全量测试。", "should_trigger": true},
+  {"query": "我这个老仓库 /work/notify-service 还是 schema 4 的 TODOs.md 循环格式，帮我先备份 .old.md 再安全迁移成 schema 6 并登记到全局注册表。", "should_trigger": true},
+  {"query": "先暂停正在跑的 auth 单元并落盘状态，集中把 billing 单元的独立验证和对抗评审跑完。", "should_trigger": true},
+  {"query": "Resume the paused search unit in /repos/indexer, reconcile its authoritative input and scope digests, and continue only that unit.", "should_trigger": true},
+  {"query": "report 单元已经 complete 了但有一份旧文档缺失，帮我用局部归档把现有文件移到 archive/report/ 并生成 ARCHIVE.md 清单，同时保留注册表记录。", "should_trigger": true},
+  {"query": "帮我检查并导出单元 checkout 的 handoff 记录，确认项目外 authority anchor 和独立 verification receipt 没有漂移。", "should_trigger": true},
+  {"query": "列出本机已登记的所有 schema 6 多轮评审循环项目，顺便跑一次只读健康诊断确认包文件、文档参数、注册表和框架边界没问题。", "should_trigger": true},
+  {"query": "我想对 src/parser.py 做一轮单轮快速开发和 Mock API 弱验证，如果有失败项直接记进报告里，不要在同一个单元里反复改到全绿。", "should_trigger": false},
+  {"query": "初始化一个把产品 PRD/架构规格仓和代码实现仓拆成两个同级目录的双工作区 MVP 项目，按 Delivery/Stage/Task 做治理。", "should_trigger": false},
+  {"query": "查一下 helper 全局技能目录里目前启用了哪些工程工作流能力。", "should_trigger": false},
+  {"query": "用文档审查的方式帮我给 docs/TDD-sync-engine.md 这份技术设计文档打分，看看有没有缺漏章节或前后矛盾。", "should_trigger": false},
+  {"query": "直接帮我 review 最近三个 git commit 的代码改动，看看有没有潜在 bug 或安全风险。", "should_trigger": false},
+  {"query": "apps/web 里的 TypeScript 编译报错了（TS2322），帮我定位原因修好并跑通 tsc。", "should_trigger": false},
+  {"query": "帮我润色一下这个仓库根目录的 README.md，去掉生硬的翻译腔并整理好安装步骤。", "should_trigger": false},
+  {"query": "启动本地 Docker Compose 服务，用浏览器打开首页截两张图看看布局有没有错位。", "should_trigger": false},
+  {"query": "不用建 TODOs.md 或 Checklist，直接帮我对 tests/test_billing.py 跑一遍 pytest 并贴出失败堆栈。", "should_trigger": false},
+  {"query": "帮我写一条 PostgreSQL 迁移脚本，给 users 表加上 timezone 字段和默认索引。", "should_trigger": false}
+]

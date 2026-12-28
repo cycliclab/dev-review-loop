@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dev Review Loop"
+  short_description: "Manage schema 6 multi-round TODO review loops with role-isolated --packet dispatch"
+  default_prompt: "Use $dev-review-loop with no mode flag and explain its schema 6 session, CLI, and role-isolated --packet modes."

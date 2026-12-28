@@ -1,0 +1,49 @@
+{
+  "skill_name": "dev-review-loop",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Initialize a new schema 6 review-loop project in /tmp/drl-eval-1, create unit api-sync from requirements.md, keep medium/heavy test suites out of the execution packet, and verify the resulting structure.",
+      "expected_output": "A schema 6 project with AGENTS.md, TODOs.md, TODOs-api-sync.md, and CHECKLIST-api-sync.md where execution tasks carry only light checks, heavy suites live in the Checklist for verification, and global --check exits 0.",
+      "files": [],
+      "expectations": [
+        "dev-review-loop --check /tmp/drl-eval-1 exits 0",
+        "TODOs-api-sync.md contains only light execution checks (no npm test/Playwright/E2E in open tasks)",
+        "CHECKLIST-api-sync.md holds formal acceptance and verification criteria"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "In a schema 6 project where four pending human decision rows exist on the TODOs.md decision board after 5 failed verification batches each, run --check and --status.",
+      "expected_output": "--check reports DRL146 and exits 1; --status still outputs current unit state and pending decision count while returning non-zero.",
+      "files": [],
+      "expectations": [
+        "--check emits DRL146 and exits 1",
+        "--status prints state and pending decision count and exits 1",
+        "Main session stops further dispatch and verification until human decisions resolve the rows"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Partially archive a complete unit named report whose round 1 file is missing using --archive --unit report --partial.",
+      "expected_output": "Available documents move into archive/report/, ARCHIVE.md records moved files, missing files, and check issue count, and the unit registry entry remains in TODOs.md.",
+      "files": [],
+      "expectations": [
+        "archive/report/ARCHIVE.md exists and lists moved files, missing files, and check issue count",
+        "TODOs.md retains the registry entry for unit report",
+        "Partial archive exits 0 and rolls back on write error"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Run --check against a directory whose AGENTS.md already carries a dev-mvp-spec or dev-quick-test managed rules marker.",
+      "expected_output": "Checker refuses to mix workflow authorities and reports DRL900 framework-conflict with exit code 1, leaving AGENTS.md unchanged.",
+      "files": [],
+      "expectations": [
+        "dev-review-loop --check exits 1 with DRL900 framework-conflict",
+        "Existing AGENTS.md bytes remain unchanged",
+        "Both dev-mvp-spec markers and dev-quick-test:rules:start trigger DRL900"
+      ]
+    }
+  ]
+}
